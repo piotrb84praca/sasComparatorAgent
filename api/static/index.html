@@ -1,0 +1,16 @@
+<html>
+<body>
+<h2>SAS Comparator Agent</h2>
+<textarea id="di" placeholder="SAS DI"></textarea><br>
+<textarea id="eg" placeholder="SAS EG"></textarea><br>
+<button onclick="run()">Analyze</button>
+<pre id="out"></pre>
+<script>
+async function run(){
+ const res = await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sas_di:di.value,sas_eg:eg.value})});
+ const data = await res.json();
+ out.innerText = JSON.stringify(data,null,2);
+}
+</script>
+</body>
+</html>

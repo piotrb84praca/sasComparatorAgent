@@ -1,2 +1,5 @@
+google-adk
 google-cloud-aiplatform
-streamlit
+fastapi
+uvicorn
+pyyaml
